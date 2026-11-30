@@ -1,11 +1,875 @@
-<!DOCTYPE html>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>S2I V22 — Signature Architecture</title><meta content="S2I, entreprise corse spécialisée en électricité, sécurité incendie et maintenance." name="description"/><link href="style.css" rel="stylesheet"/></head><body>
-<div class="top"><div class="wrap"><span>Entreprise insulaire • Borgo &amp; Ajaccio</span><a href="tel:+33495352763">04 95 35 27 63</a></div></div><header><nav class="wrap"><a class="brand" href="#accueil"><img alt="Logo S2I" src="logo-1.png"/><span>SOCIÉTÉ<br/>INCENDIE INSULAIRE</span></a><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><div class="links"><a href="#expertises">Expertises</a><a href="#entreprise">Entreprise</a><a href="#chiffres">Chiffres clés</a><a href="#maintenance">Maintenance</a><a href="#references">Références</a><a class="btn" href="#contact">Nous contacter</a></div></nav><div aria-hidden="true" class="nav-progress"></div></header>
-<main><div class="hero" id="accueil"><div class="wrap hero-inner"><div class="hero-copy"><div class="eyebrow">L’expertise technique insulaire</div><h1>La maîtrise technique.<br/><em>La sécurité au quotidien.</em></h1><p>Électricité, sécurité incendie et technologies du bâtiment. Des solutions intégrées pour construire, protéger et pérenniser vos installations.</p></div><div class="building"><div class="building-label">AXONOMÉTRIE 01 / Maquette de principe · Glisser pour tourner</div><div aria-label="Expertises" class="tabs" id="tabs"></div><svg aria-label="Maquette architecturale interactive en projection 3D" id="network-overlay" preserveaspectratio="xMidYMid meet" viewbox="0 0 1000 540"></svg><div class="expert-controls"><p aria-live="polite" id="explain">Découvrez nos six domaines d’expertise.</p><button id="reset" type="button">Vue générale</button><button id="pause-motion" type="button">Pause</button></div></div></div></div>
-<div class="stats"><div class="wrap"><div class="stat"><strong>2016</strong><span>Création de S2I</span></div><div class="stat"><strong>2</strong><span>Agences en Corse</span></div><div class="stat"><strong>24/7</strong><span>Astreinte selon contrat</span></div><div class="stat"><strong id="hero-effectif">12</strong><span>Collaborateurs · <span id="hero-effectif-date">Dossier 2025</span></span></div></div></div>
-<section id="expertises"><div class="wrap"><div class="eyebrow">01 / Nos métiers</div><h2>Six métiers. Une maîtrise globale.</h2><p class="intro">Des solutions adaptées aux bâtiments industriels, tertiaires et résidentiels, pour les acteurs publics et privés.</p><div class="grid"><article class="service" style="--accent:#a57820"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-02.webp"/><small>01</small><h3>Électricité</h3><p>Courants forts et faibles, installations industrielles, tertiaires et logements.</p></article><article class="service" style="--accent:#bd3543"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-03.webp"/><small>02</small><h3>Sécurité incendie</h3><p>Détection incendie, désenfumage, extinction, sprinklage et détection gaz.</p></article><article class="service" style="--accent:#7955a5"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-04.webp"/><small>03</small><h3>Sûreté électronique</h3><p>Vidéosurveillance, alarme anti-intrusion et contrôle d’accès.</p></article><article class="service" style="--accent:#9a7625"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-05.webp"/><small>04</small><h3>Énergie solaire</h3><p>Installations photovoltaïques et maintenance des équipements.</p></article><article class="service" style="--accent:#187c98"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-06.webp"/><small>05</small><h3>Réseaux &amp; numérique</h3><p>Informatique, fibre optique, téléphonie et visioconférence.</p></article><article class="service" style="--accent:#25836b"><img alt="" class="metier-art" loading="lazy" src="visuels/illustration-07.webp"/><small>06</small><h3>Communication &amp; santé</h3><p>Appel malade, sonorisation et systèmes de communication.</p></article></div></div></section>
-<section class="white" id="entreprise"><div class="wrap split"><div><div class="eyebrow">02 / Notre entreprise</div><h2>Un partenaire. Toutes les étapes de votre projet.</h2><p>Créée en juin 2016, S2I intervient en Haute-Corse et en Corse-du-Sud. Notre bureau d’études, nos équipes de production et nos services de maintenance assurent un accompagnement pluridisciplinaire.</p><p>Notre démarche privilégie la sécurité des personnes, la qualité des installations et la continuité du service.</p><a class="btn" href="#contact">Rencontrer nos équipes</a></div><div class="steps"><div class="step"><b>01</b> Conseil, étude et conception</div><div class="step"><b>02</b> Travaux neufs, réhabilitation et extension</div><div class="step"><b>03</b> Marchés à bons de commande et suivi de chantier</div><div class="step"><b>04</b> Maintenance préventive et corrective, SAV et dépannage</div></div></div></section>
-<section class="white" id="chiffres"><div class="wrap"><div class="eyebrow">03 / Chiffres clés</div><h2>Notre entreprise en chiffres.</h2><p class="period" id="periode"></p><div class="finance-grid"><div class="finance-card"><span>Chiffre d’affaires sélectionné</span><strong id="dernier"></strong><small id="annee"></small><span class="variation" id="variation"></span></div><div class="finance-card"><span>Collaborateurs</span><strong id="effectif"></strong><small id="effectif-date"></small></div><div class="finance-card"><span>Agences en Corse</span><strong id="agences"></strong></div></div><div class="finance-card chart"><div class="chart-head"><div><h3>Évolution du chiffre d’affaires</h3></div></div><div aria-label="Graphique du chiffre d’affaires" class="graph" id="graph"></div><div aria-live="polite" id="graph-detail"></div><div aria-label="Choisir un exercice" id="barres"></div><p class="source" id="source"></p></div><p id="data-error" role="alert"></p></div></section><section class="dark" id="maintenance"><div class="wrap split"><div><div class="eyebrow">04 / Continuité de service</div><h2>La maintenance, un engagement durable.</h2><p>Contrats d’entretien pluridisciplinaires, interventions préventives et correctives, suivi des installations et traçabilité des interventions.</p><a class="btn" href="tel:+33495352763">Contacter S2I</a></div><div><h2 style="font-size:70px;color:#a8c9ec;margin:0">24h/24</h2><p>Astreinte 7j/7 et 365j/an selon les clauses du contrat. Les interventions sont priorisées selon les risques, la gravité et les engagements contractuels.</p></div></div></section>
-<section id="references"><div class="wrap"><div class="eyebrow">05 / Réalisations</div><h2>Des références en Corse.</h2><div class="refs"><article class="ref"><img alt="Croquis illustratif — Musée de la Corse" loading="lazy" src="visuels/illustration-08.webp"/><div class="ref-caption"><small>CULTURE · 2021</small><h3>Musée de la Corse</h3><p>Travaux électriques pour l’exposition Matisse.</p></div></article><article class="ref"><img alt="Croquis illustratif — Complexe sportif de Calvi" loading="lazy" src="visuels/illustration-09.webp"/><div class="ref-caption"><small>SPORT · 2021–2024</small><h3>Complexe sportif de Calvi</h3><p>Maintenance du désenfumage.</p></div></article><article class="ref"><img alt="Croquis illustratif — Crous de Corte" loading="lazy" src="visuels/illustration-10.webp"/><div class="ref-caption"><small>ÉDUCATION · 2021–2022</small><h3>Crous de Corte</h3><p>Réhabilitation énergétique des résidences Ettori et Grossetti.</p></div></article><article class="ref"><img alt="Croquis illustratif — Logirem Bastia" loading="lazy" src="visuels/illustration-11.webp"/><div class="ref-caption"><small>HABITAT · 2020–2025</small><h3>Logirem Bastia</h3><p>Travaux d’électricité, courants forts et faibles.</p></div></article><article class="ref"><img alt="Croquis illustratif — Hôpital de Corte" loading="lazy" src="visuels/illustration-12.webp"/><div class="ref-caption"><small>SANTÉ · 2020</small><h3>Hôpital de Corte</h3><p>Travaux sur le système d’appel malade.</p></div></article><article class="ref"><img alt="Croquis illustratif — Parcs photovoltaïques Engie" loading="lazy" src="visuels/illustration-13.webp"/><div class="ref-caption"><small>ÉNERGIE · 2021–2024</small><h3>Parcs photovoltaïques Engie</h3><p>Entretien préventif et correctif des installations électriques HT et BT.</p></div></article></div><p class="ref-note">Croquis illustratifs : vues non contractuelles. Les bâtiments et travaux représentés ne constituent pas un relevé de chantier.</p></div></section>
-<section class="contact" id="contact"><div class="wrap split"><div><div class="eyebrow">06 / Contact</div><h2>Construisons votre prochain projet.</h2><article><h3>Agence Haute-Corse</h3>17 allée Bleu, ZI de Purettone<br/>20290 Borgo</article><article><h3>Agence Corse-du-Sud</h3>28 avenue Colonel d’Ornano, immeuble Sampolo<br/>20090 Ajaccio</article><p><a href="tel:+33495352763">04 95 35 27 63</a><br/><a href="mailto:secretariat@s2i-corse.fr">secretariat@s2i-corse.fr</a></p></div><form id="devis"><h3>Votre demande</h3><label>Nom / entreprise<input autocomplete="organization" name="nom" required=""/></label><label>Votre e-mail<input autocomplete="email" name="email" required="" type="email"/></label><label>Expertise<select name="expertise"><option>Électricité</option><option>Sécurité incendie</option><option>Sûreté électronique</option><option>Photovoltaïque</option><option>Réseaux et numérique</option><option>Maintenance</option><option>Autre</option></select></label><label>Votre projet<textarea name="message" required="" rows="4"></textarea></label><button class="btn" type="submit">Préparer mon e-mail ↗</button><small>Destinataire : secretariat@s2i-corse.fr. Ouvre votre messagerie avec votre demande préremplie. Aucun envoi automatique.</small></form></div></section></main><footer><div class="wrap"><strong>S2I — Société Incendie Insulaire</strong><p>SASU · SIRET 820 649 705 00028 · RCS Bastia<br/>17 allée Bleu, ZI de Purettone, 20290 Borgo</p></div></footer><script src="donnees.js"></script><script src="excel-reader.js"></script><script src="site.js"></script><script src="building.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>S2I — Société Incendie Insulaire</title>
+
+    <meta name="description"
+          content="S2I, entreprise corse spécialisée en électricité, sécurité incendie et maintenance.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         BARRE SUPÉRIEURE
+    ========================================== -->
+
+    <div class="top">
+        <div class="wrap">
+            <span>Entreprise insulaire • Borgo & Ajaccio</span>
+            <a href="tel:+33495352763">04 95 35 27 63</a>
+        </div>
+    </div>
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <header>
+        <nav class="wrap">
+
+            <a class="brand" href="#accueil">
+                <img src="logo-1.png" alt="Logo S2I">
+                <span>
+                    SOCIÉTÉ<br>
+                    INCENDIE INSULAIRE
+                </span>
+            </a>
+
+            <button class="menu"
+                    aria-expanded="false"
+                    aria-label="Menu">
+                ☰
+            </button>
+
+            <div class="links">
+                <a href="#expertises">Expertises</a>
+                <a href="#entreprise">Entreprise</a>
+                <a href="#chiffres">Chiffres clés</a>
+                <a href="#maintenance">Maintenance</a>
+                <a href="#references">Références</a>
+                <a class="btn" href="#contact">Nous contacter</a>
+            </div>
+
+        </nav>
+
+        <div class="nav-progress" aria-hidden="true"></div>
+    </header>
+
+    <main>
+
+        <!-- =====================================
+             ACCUEIL — ARCHITECTURE INTERACTIVE
+        ====================================== -->
+
+        <div class="hero" id="accueil">
+
+            <div class="wrap hero-inner">
+
+                <div class="hero-copy">
+
+                    <div class="eyebrow">
+                        L’expertise technique insulaire
+                    </div>
+
+                    <h1>
+                        La maîtrise technique.<br>
+                        <em>La sécurité au quotidien.</em>
+                    </h1>
+
+                    <p>
+                        Électricité, sécurité incendie et technologies
+                        du bâtiment. Des solutions intégrées pour
+                        construire, protéger et pérenniser vos
+                        installations.
+                    </p>
+
+                </div>
+
+                <!-- IMMEUBLE 3D — BUILDING.JS -->
+
+                <div class="building">
+
+                    <div class="building-label">
+                        AXONOMÉTRIE 01 /
+                        Maquette de principe · Glisser pour tourner
+                    </div>
+
+                    <!-- Menu des six expertises -->
+
+                    <div class="tabs"
+                         id="tabs"
+                         aria-label="Expertises">
+                    </div>
+
+                    <!-- Visualisateur architectural -->
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        id="network-overlay"
+                        viewBox="0 0 1000 540"
+                        preserveAspectRatio="xMidYMid meet"
+                        aria-label="Maquette architecturale interactive en projection 3D">
+                    </svg>
+
+                    <!-- Commandes du visualisateur -->
+
+                    <div class="expert-controls">
+
+                        <p id="explain" aria-live="polite">
+                            Découvrez nos six domaines d’expertise.
+                        </p>
+
+                        <button id="reset" type="button">
+                            Vue générale
+                        </button>
+
+                        <button id="pause-motion" type="button">
+                            Pause
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+             INDICATEURS PRINCIPAUX
+        ====================================== -->
+
+        <div class="stats">
+
+            <div class="wrap">
+
+                <div class="stat">
+                    <strong>2016</strong>
+                    <span>Création de S2I</span>
+                </div>
+
+                <div class="stat">
+                    <strong>2</strong>
+                    <span>Agences en Corse</span>
+                </div>
+
+                <div class="stat">
+                    <strong>24/7</strong>
+                    <span>Astreinte selon contrat</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="hero-effectif">12</strong>
+
+                    <span>
+                        Collaborateurs ·
+                        <span id="hero-effectif-date">
+                            Dossier 2025
+                        </span>
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================
+             01 — NOS EXPERTISES
+        ====================================== -->
+
+        <section id="expertises">
+
+            <div class="wrap">
+
+                <div class="eyebrow">
+                    01 / Nos métiers
+                </div>
+
+                <h2>Six métiers. Une maîtrise globale.</h2>
+
+                <p class="intro">
+                    Des solutions adaptées aux bâtiments industriels,
+                    tertiaires et résidentiels, pour les acteurs
+                    publics et privés.
+                </p>
+
+                <div class="grid">
+
+                    <!-- Électricité -->
+
+                    <article class="service"
+                             style="--accent:#a57820">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-02.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>01</small>
+
+                        <h3>Électricité</h3>
+
+                        <p>
+                            Courants forts et faibles, installations
+                            industrielles, tertiaires et logements.
+                        </p>
+
+                    </article>
+
+                    <!-- Incendie -->
+
+                    <article class="service"
+                             style="--accent:#bd3543">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-03.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>02</small>
+
+                        <h3>Sécurité incendie</h3>
+
+                        <p>
+                            Détection incendie, désenfumage,
+                            extinction, sprinklage et détection gaz.
+                        </p>
+
+                    </article>
+
+                    <!-- Sûreté -->
+
+                    <article class="service"
+                             style="--accent:#7955a5">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-04.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>03</small>
+
+                        <h3>Sûreté électronique</h3>
+
+                        <p>
+                            Vidéosurveillance, alarme anti-intrusion
+                            et contrôle d’accès.
+                        </p>
+
+                    </article>
+
+                    <!-- Solaire -->
+
+                    <article class="service"
+                             style="--accent:#9a7625">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-05.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>04</small>
+
+                        <h3>Énergie solaire</h3>
+
+                        <p>
+                            Installations photovoltaïques et
+                            maintenance des équipements.
+                        </p>
+
+                    </article>
+
+                    <!-- Réseaux -->
+
+                    <article class="service"
+                             style="--accent:#187c98">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-06.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>05</small>
+
+                        <h3>Réseaux &amp; numérique</h3>
+
+                        <p>
+                            Informatique, fibre optique, téléphonie
+                            et visioconférence.
+                        </p>
+
+                    </article>
+
+                    <!-- Santé -->
+
+                    <article class="service"
+                             style="--accent:#25836b">
+
+                        <img class="metier-art"
+                             src="visuels/illustration-07.webp"
+                             alt=""
+                             loading="lazy">
+
+                        <small>06</small>
+
+                        <h3>Communication &amp; santé</h3>
+
+                        <p>
+                            Appel malade, sonorisation et systèmes
+                            de communication.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             02 — NOTRE ENTREPRISE
+        ====================================== -->
+
+        <section class="white" id="entreprise">
+
+            <div class="wrap split">
+
+                <div>
+
+                    <div class="eyebrow">
+                        02 / Notre entreprise
+                    </div>
+
+                    <h2>
+                        Un partenaire. Toutes les étapes
+                        de votre projet.
+                    </h2>
+
+                    <p>
+                        Créée en juin 2016, S2I intervient en
+                        Haute-Corse et en Corse-du-Sud.
+                        Notre bureau d’études, nos équipes de
+                        production et nos services de maintenance
+                        assurent un accompagnement pluridisciplinaire.
+                    </p>
+
+                    <p>
+                        Notre démarche privilégie la sécurité des
+                        personnes, la qualité des installations
+                        et la continuité du service.
+                    </p>
+
+                    <a class="btn" href="#contact">
+                        Rencontrer nos équipes
+                    </a>
+
+                </div>
+
+                <div class="steps">
+
+                    <div class="step">
+                        <b>01</b>
+                        Conseil, étude et conception
+                    </div>
+
+                    <div class="step">
+                        <b>02</b>
+                        Travaux neufs, réhabilitation et extension
+                    </div>
+
+                    <div class="step">
+                        <b>03</b>
+                        Marchés à bons de commande et suivi de chantier
+                    </div>
+
+                    <div class="step">
+                        <b>04</b>
+                        Maintenance préventive et corrective,
+                        SAV et dépannage
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             03 — CHIFFRES CLÉS
+        ====================================== -->
+
+        <section class="white" id="chiffres">
+
+            <div class="wrap">
+
+                <div class="eyebrow">
+                    03 / Chiffres clés
+                </div>
+
+                <h2>Notre entreprise en chiffres.</h2>
+
+                <p class="period" id="periode"></p>
+
+                <div class="finance-grid">
+
+                    <div class="finance-card">
+
+                        <span>Chiffre d’affaires sélectionné</span>
+
+                        <strong id="dernier"></strong>
+
+                        <small id="annee"></small>
+
+                        <span class="variation"
+                              id="variation">
+                        </span>
+
+                    </div>
+
+                    <div class="finance-card">
+
+                        <span>Collaborateurs</span>
+
+                        <strong id="effectif"></strong>
+
+                        <small id="effectif-date"></small>
+
+                    </div>
+
+                    <div class="finance-card">
+
+                        <span>Agences en Corse</span>
+
+                        <strong id="agences"></strong>
+
+                    </div>
+
+                </div>
+
+                <!-- Graphique financier interactif -->
+
+                <div class="finance-card chart">
+
+                    <div class="chart-head">
+                        <div>
+                            <h3>Évolution du chiffre d’affaires</h3>
+                        </div>
+                    </div>
+
+                    <div class="graph"
+                         id="graph"
+                         aria-label="Graphique du chiffre d’affaires">
+                    </div>
+
+                    <div id="graph-detail"
+                         aria-live="polite">
+                    </div>
+
+                    <div id="barres"
+                         aria-label="Choisir un exercice">
+                    </div>
+
+                    <p class="source" id="source"></p>
+
+                </div>
+
+                <p id="data-error" role="alert"></p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             04 — MAINTENANCE
+        ====================================== -->
+
+        <section class="dark" id="maintenance">
+
+            <div class="wrap split">
+
+                <div>
+
+                    <div class="eyebrow">
+                        04 / Continuité de service
+                    </div>
+
+                    <h2>
+                        La maintenance, un engagement durable.
+                    </h2>
+
+                    <p>
+                        Contrats d’entretien pluridisciplinaires,
+                        interventions préventives et correctives,
+                        suivi des installations et traçabilité
+                        des interventions.
+                    </p>
+
+                    <a class="btn" href="tel:+33495352763">
+                        Contacter S2I
+                    </a>
+
+                </div>
+
+                <div>
+
+                    <h2 style="font-size:70px;color:#a8c9ec;margin:0">
+                        24h/24
+                    </h2>
+
+                    <p>
+                        Astreinte 7j/7 et 365j/an selon les clauses
+                        du contrat. Les interventions sont
+                        priorisées selon les risques, la gravité
+                        et les engagements contractuels.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             05 — RÉALISATIONS ET RÉFÉRENCES
+        ====================================== -->
+
+        <section id="references">
+
+            <div class="wrap">
+
+                <div class="eyebrow">
+                    05 / Réalisations
+                </div>
+
+                <h2>Des références en Corse.</h2>
+
+                <div class="refs">
+
+                    <!-- Musée de la Corse -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-08.webp"
+                             alt="Croquis illustratif — Musée de la Corse"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>CULTURE · 2021</small>
+
+                            <h3>Musée de la Corse</h3>
+
+                            <p>
+                                Travaux électriques pour
+                                l’exposition Matisse.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Complexe sportif de Calvi -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-09.webp"
+                             alt="Croquis illustratif — Complexe sportif de Calvi"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>SPORT · 2021–2024</small>
+
+                            <h3>Complexe sportif de Calvi</h3>
+
+                            <p>Maintenance du désenfumage.</p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Crous de Corte -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-10.webp"
+                             alt="Croquis illustratif — Crous de Corte"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>ÉDUCATION · 2021–2022</small>
+
+                            <h3>Crous de Corte</h3>
+
+                            <p>
+                                Réhabilitation énergétique des
+                                résidences Ettori et Grossetti.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Logirem Bastia -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-11.webp"
+                             alt="Croquis illustratif — Logirem Bastia"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>HABITAT · 2020–2025</small>
+
+                            <h3>Logirem Bastia</h3>
+
+                            <p>
+                                Travaux d’électricité,
+                                courants forts et faibles.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Hôpital de Corte -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-12.webp"
+                             alt="Croquis illustratif — Hôpital de Corte"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>SANTÉ · 2020</small>
+
+                            <h3>Hôpital de Corte</h3>
+
+                            <p>
+                                Travaux sur le système d’appel malade.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Engie -->
+
+                    <article class="ref">
+
+                        <img src="visuels/illustration-13.webp"
+                             alt="Croquis illustratif — Parcs photovoltaïques Engie"
+                             loading="lazy">
+
+                        <div class="ref-caption">
+
+                            <small>ÉNERGIE · 2021–2024</small>
+
+                            <h3>Parcs photovoltaïques Engie</h3>
+
+                            <p>
+                                Entretien préventif et correctif
+                                des installations électriques HT et BT.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="ref-note">
+                    Croquis illustratifs : vues non contractuelles.
+                    Les bâtiments et travaux représentés ne
+                    constituent pas un relevé de chantier.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             06 — CONTACT
+        ====================================== -->
+
+        <section class="contact" id="contact">
+
+            <div class="wrap split">
+
+                <div>
+
+                    <div class="eyebrow">
+                        06 / Contact
+                    </div>
+
+                    <h2>Construisons votre prochain projet.</h2>
+
+                    <article>
+
+                        <h3>Agence Haute-Corse</h3>
+
+                        17 allée Bleu, ZI de Purettone<br>
+                        20290 Borgo
+
+                    </article>
+
+                    <article>
+
+                        <h3>Agence Corse-du-Sud</h3>
+
+                        28 avenue Colonel d’Ornano,
+                        immeuble Sampolo<br>
+                        20090 Ajaccio
+
+                    </article>
+
+                    <p>
+
+                        <a href="tel:+33495352763">
+                            04 95 35 27 63
+                        </a>
+
+                        <br>
+
+                        <a href="mailto:secretariat@s2i-corse.fr">
+                            secretariat@s2i-corse.fr
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <!-- Formulaire de contact -->
+
+                <form id="devis">
+
+                    <h3>Votre demande</h3>
+
+                    <label>
+
+                        Nom / entreprise
+
+                        <input
+                            type="text"
+                            name="nom"
+                            autocomplete="organization"
+                            required>
+
+                    </label>
+
+                    <label>
+
+                        Votre e-mail
+
+                        <input
+                            type="email"
+                            name="email"
+                            autocomplete="email"
+                            required>
+
+                    </label>
+
+                    <label>
+
+                        Expertise
+
+                        <select name="expertise">
+
+                            <option>Électricité</option>
+
+                            <option>Sécurité incendie</option>
+
+                            <option>Sûreté électronique</option>
+
+                            <option>Photovoltaïque</option>
+
+                            <option>Réseaux et numérique</option>
+
+                            <option>Maintenance</option>
+
+                            <option>Autre</option>
+
+                        </select>
+
+                    </label>
+
+                    <label>
+
+                        Votre projet
+
+                        <textarea
+                            name="message"
+                            rows="4"
+                            required></textarea>
+
+                    </label>
+
+                    <button class="btn" type="submit">
+                        Préparer mon e-mail ↗
+                    </button>
+
+                    <small>
+                        Destinataire : secretariat@s2i-corse.fr.
+                        Ouvre votre messagerie avec votre demande
+                        préremplie. Aucun envoi automatique.
+                    </small>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         PIED DE PAGE
+    ========================================== -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <strong>
+                S2I — Société Incendie Insulaire
+            </strong>
+
+            <p>
+                SASU · SIRET 820 649 705 00028 · RCS Bastia<br>
+                17 allée Bleu, ZI de Purettone, 20290 Borgo
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- =========================================
+         SCRIPTS JAVASCRIPT
+    ========================================== -->
+
+    <!-- Données de l'entreprise -->
+    <script src="donnees.js"></script>
+
+    <!-- Lecture du fichier Excel -->
+    <script src="excel-reader.js"></script>
+
+    <!-- Navigation, graphiques et formulaire -->
+    <script src="site.js"></script>
+
+    <!-- Architecture 3D et animations techniques -->
+    <script src="building.js"></script>
+
+</body>
+
+</html>
