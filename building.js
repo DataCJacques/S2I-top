@@ -1,1 +1,915 @@
-(()=>{const svg=document.querySelector('#network-overlay'),tabs=document.querySelector('#tabs'),ns='http://www.w3.org/2000/svg';const names=['Électricité','Incendie','Sûreté','Solaire','Réseaux','Santé'],colors=['#c58a26','#d34b42','#8556a5','#b18b25','#2687b4','#329579'];let mode=-1,a=-.67,t=0,target=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=false,last=performance.now(),drag=null;const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};let faces=[],paths=[];function raw(x,y,z){return [x*Math.cos(a)-y*Math.sin(a),(x*Math.sin(a)+y*Math.cos(a))*.49-z*.92,x*Math.sin(a)+y*Math.cos(a)+z*.55]}let scale=1,ox=0,oy=0;function p(v){let q=raw(...v);return [ox+q[0]*scale,oy+q[1]*scale]}function node(tag,attrs){let e=document.createElementNS(ns,tag);for(let k in attrs)e.setAttribute(k,attrs[k]);svg.append(e);return e}function face(v,c,s='#839096',w=.55){faces.push({v,c,s,w,d:v.reduce((n,q)=>n+raw(...q)[2],0)/v.length})}function box(x,y,z,w,d,h,c='#e7e5df',side='#c4c9c8',top='#f7f6f1'){let A=[x,y,z],B=[x+w,y,z],C=[x+w,y+d,z],D=[x,y+d,z],E=[x,y,z+h],F=[x+w,y,z+h],G=[x+w,y+d,z+h],H=[x,y+d,z+h];face([A,B,F,E],c);face([B,C,G,F],side);face([C,D,H,G],c);face([D,A,E,H],side);face([E,F,G,H],top)}function line(v,c,w=1,flow=false){paths.push({v,c,w,flow})}function draw(){faces=[];paths=[];let e=smooth(t),gap=e*([38,12,0,0,0,23][mode]||0), facade=e*([8,42,65,0,12,30][mode]||0), core=e*(mode===4?70:0), roof=e*(mode===3?65:0);box(-200,-116,-9,400,232,7,'#c9ceca','#b7c1bd','#edf0eb');for(let x=-190;x<=190;x+=20)line([[x,-110,-1],[x,110,-1]],'#d5dcd7',.45);for(let y=-100;y<=100;y+=20)line([[-190,y,-1],[190,y,-1]],'#d5dcd7',.45);for(let f=0;f<3;f++){let z=f*(49+gap), lift=e*(mode===0?23:mode===5?9:0), offset=[0,-16,13][f], span=[155,175,145][f];box(-span+offset,-76,z,span*2,152,5,'#e1e0da','#aeb9b9');box(-150-core,-65,z+5,46,48,37,'#e7e3da','#c7c7bd');for(let x=-150;x<=150;x+=60)for(let y of [-62,62])box(x,y,z+5,5,5,38,'#e9e7df','#aab5b6');for(let x=-90;x<150;x+=60){box(x,-60,z+5,2,47,28,'#eeece6','#c9ceca');box(x+8,-48,z+5,24,12,8,'#d7c6a9','#b3a68e');box(x+12,-28,z+5,8,8,5,'#bac8c5','#a0adaa');}box(-98,-10,z+5,245,2,26,'#eeece6','#c9ceca');for(let x=-150;x<150;x+=25){let zz=z+5+lift;face([[x,76+facade,zz],[x+24,76+facade,zz],[x+24,76+facade,zz+35],[x,76+facade,zz+35]],e>.25?'#dcebf044':'#b8d0d6aa','#819da5',.7);box(x,77+facade,zz,2,3,36,'#eeeae1','#a8b3b4');}for(let y=-65;y<65;y+=16){box(165+facade*.8,y,z+5+lift,3,2,36,'#e5ded0','#a8b3b4');}box(-span-2+offset,-78,z+43+lift,span*2+4,156,3,'#e4e3db','#aeb9b9');for(let k=0;k<6;k++){if(k===3||mode!==k)continue;let yy=-42+k*16,zz=z+32+lift; if(k===4){line([[-150-core,-45,z+8],[-150-core,-45,zz],[-140,yy,zz]],colors[k],2.5,true)} if(k===2){for(let x of [-135,135]){box(x,76+facade,z+30,6,6,5,colors[k]);line([[x,76+facade,z+32],[x,yy,zz]],colors[k],1.5,true)}} if(k===1){line([[-135,45,z+6],[0,45,z+6],[0,-30,z+6]],"#60966d",2,true)}line([[-140,-50,z+8],[-140,yy,zz],[140,yy,zz]],colors[k],mode===k?2.8:1.15,true);for(let x=-75;x<=105;x+=60)line([[x,yy,zz],[x,48,zz],[x,48,z+17]],colors[k],mode===k?1.8:.8);}}let z=3*(49+gap)+roof;box(-168,-79,z,336,158,6,'#e2e2da','#aeb9b9');box(-155,-67,z+6,310,134,2,'#b8c5aa','#9fae92','#c6d1b6');for(let x=-140;x<30;x+=43)for(let y=-55;y<45;y+=32){box(x,y,z+9+roof*.35,38,25,2,'#38566a','#273f50','#547789');for(let j=1;j<4;j++)line([[x+j*9,y,z+11+roof*.35],[x+j*9,y+25,z+11+roof*.35]],'#a4bdc8',.5);}box(65,-45,z+8,75,60,13,'#e8e4da','#b9c3c2');if(mode===3)line([[-140,-55,z+12],[150,-55,z+12],[150,-55,8]],colors[3],2.8,true);let all=faces.flatMap(f=>f.v).concat(paths.flatMap(f=>f.v)).map(v=>raw(...v));let xs=all.map(q=>q[0]),ys=all.map(q=>q[1]);let l=Math.min(...xs),r=Math.max(...xs),u=Math.min(...ys),b=Math.max(...ys);scale=Math.min(860/(r-l),460/(b-u));ox=500-(l+r)*scale/2;oy=270-(u+b)*scale/2;svg.replaceChildren();faces.sort((x,y)=>x.d-y.d).forEach(f=>node('polygon',{points:f.v.map(v=>p(v).join(',')).join(' '),fill:f.c,stroke:f.s,'stroke-width':f.w,'stroke-linejoin':'round'}));paths.forEach(f=>{let d=f.v.map((v,i)=>(i?'L':'M')+p(v).join(' ')).join(' ');node('path',{d,fill:'none',stroke:f.c,'stroke-width':f.w,'stroke-linejoin':'round','stroke-linecap':'round'});if(f.flow&&!paused)node('path',{d,fill:'none',stroke:'#fff','stroke-width':.8,class:'network-flow'})});}function select(k){mode=k;auto=false;target=k===-1?0:1;tabs.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));document.querySelector('#explain').textContent=k===-1?'Vue assemblée · maquette architecturale de principe':names[k]+' · '+['Plafonds techniques soulevés','Ouverture latérale et évacuation','Façades détachées et surveillance','Toiture et panneaux déployés','Noyau technique extrait','Espaces de soins et distribution'][k];if(paused){t=target;draw()}}names.forEach((n,k)=>{let b=document.createElement('button');b.className='tab';b.style.setProperty('--accent',colors[k]);b.textContent=n;b.onclick=()=>select(mode===k?-1:k);tabs.append(b)});document.querySelector('#reset').onclick=()=>select(-1);document.querySelector('#pause-motion').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Animer':'Pause';if(!paused){last=performance.now();requestAnimationFrame(tick)}else draw()};let start=performance.now();function tick(now){if(paused)return;let dt=Math.min(50,now-last);last=now;if(auto){let q=((now-start)/1000)%18;target=q<3?0:q<7?(q-3)/4:q<13?1:q<17?1-(q-13)/4:0;}t+=(target-t)*Math.min(1,dt/180);draw();requestAnimationFrame(tick)}svg.addEventListener('pointerdown',e=>{drag=e.clientX;svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(drag!==null){a+=(e.clientX-drag)*.008;drag=e.clientX;draw()}});for(let ev of ['pointerup','pointercancel'])svg.addEventListener(ev,()=>drag=null);draw();if(!paused)requestAnimationFrame(tick)})();
+
+(() => {
+    const svg = document.querySelector('#network-overlay');
+    const tabs = document.querySelector('#tabs');
+    const ns = 'http://www.w3.org/2000/svg';
+
+    const names = [
+        'Électricité',
+        'Incendie',
+        'Sûreté',
+        'Solaire',
+        'Réseaux',
+        'Santé'
+    ];
+
+    const colors = [
+        '#c58a26',
+        '#d34b42',
+        '#8556a5',
+        '#b18b25',
+        '#2687b4',
+        '#329579'
+    ];
+
+    let mode = -1;
+    let a = -.67;
+    let t = 0;
+    let target = 0;
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let auto = false;
+    let last = performance.now();
+    let drag = null;
+
+    const clamp = x => Math.max(0, Math.min(1, x));
+
+    const smooth = x => {
+        x = clamp(x);
+        return x * x * (3 - 2 * x);
+    };
+
+    let faces = [];
+    let paths = [];
+
+    // PROJECTION AXONOMÉTRIQUE 3D
+
+    function raw(x, y, z) {
+        return [
+            x * Math.cos(a) - y * Math.sin(a),
+            (x * Math.sin(a) + y * Math.cos(a)) * .49 - z * .92,
+            x * Math.sin(a) + y * Math.cos(a) + z * .55
+        ];
+    }
+
+    let scale = 1;
+    let ox = 0;
+    let oy = 0;
+
+    function p(v) {
+        let q = raw(...v);
+        return [
+            ox + q[0] * scale,
+            oy + q[1] * scale
+        ];
+    }
+
+    function node(tag, attrs) {
+        let e = document.createElementNS(ns, tag);
+
+        for (let k in attrs) {
+            e.setAttribute(k, attrs[k]);
+        }
+
+        svg.append(e);
+        return e;
+    }
+
+    function face(v, c, s = '#839096', w = .55) {
+        faces.push({
+            v,
+            c,
+            s,
+            w,
+            d: v.reduce(
+                (n, q) => n + raw(...q)[2], 0
+            ) / v.length
+        });
+    }
+
+    function box(
+        x, y, z, w, d, h,
+        c = '#e7e5df',
+        side = '#c4c9c8',
+        top = '#f7f6f1'
+    ) {
+        let A = [x, y, z];
+        let B = [x + w, y, z];
+        let C = [x + w, y + d, z];
+        let D = [x, y + d, z];
+
+        let E = [x, y, z + h];
+        let F = [x + w, y, z + h];
+        let G = [x + w, y + d, z + h];
+        let H = [x, y + d, z + h];
+
+        face([A, B, F, E], c);
+        face([B, C, G, F], side);
+        face([C, D, H, G], c);
+        face([D, A, E, H], side);
+        face([E, F, G, H], top);
+    }
+
+    function line(v, c, w = 1, flow = false) {
+        paths.push({ v, c, w, flow });
+    }
+
+    // MOTEUR ARCHITECTURAL
+
+    function draw() {
+
+        faces = [];
+        paths = [];
+
+        let e = smooth(t);
+
+        let gap = e * (
+            [38, 12, 0, 0, 0, 23][mode] || 0
+        );
+
+        let facade = e * (
+            [8, 42, 65, 0, 12, 30][mode] || 0
+        );
+
+        let core = e * (mode === 4 ? 70 : 0);
+        let roof = e * (mode === 3 ? 65 : 0);
+
+        // SOCLE ARCHITECTURAL
+
+        box(
+            -198, -116, -7,
+            396, 232, 6,
+            '#d7d6cd',
+            '#c2c6bd',
+            '#f2f0e8'
+        );
+
+        // VÉGÉTATION MÉDITERRANÉENNE
+
+        function tree(x, y, z, k = 1) {
+
+            box(
+                x - 1, y - 1, z,
+                2, 2, 14 * k,
+                '#a39880',
+                '#827b68'
+            );
+
+            for (let j = 0; j < 14; j++) {
+
+                let a = j * 2.399;
+
+                let r = (
+                    4 + 5 * Math.sin(j * 2.1) ** 2
+                ) * k;
+
+                let xx = x + Math.cos(a) * r;
+                let yy = y + Math.sin(a) * r;
+
+                let zz = z + (
+                    15 + 8 * Math.sin(j * 1.7) ** 2
+                ) * k;
+
+                face([
+                    [xx - 4 * k, yy, zz],
+                    [xx, yy - 4 * k, zz + 6 * k],
+                    [xx + 4 * k, yy, zz],
+                    [xx, yy + 4 * k, zz - 3 * k]
+                ],
+                [
+                    '#899c78',
+                    '#a7b496',
+                    '#758b6c'
+                ][j % 3],
+                '#84967a',
+                .25);
+            }
+        }
+
+        // PARVIS MINÉRAL
+
+        for (let x = -185; x < 185; x += 15) {
+            line(
+                [[x, 82, 0], [x, 110, 0]],
+                '#d6d7ce',
+                .4
+            );
+        }
+
+        box(
+            -184, -100, 0,
+            24, 164, 1,
+            '#a6b596',
+            '#96a68a',
+            '#b4c1a5'
+        );
+
+        for (let j = 0; j < 5; j++) {
+            tree(-172, -83 + j * 33, 1, 1.15);
+        }
+
+        tree(172, 88, 0, 1.3);
+        tree(-160, 90, 0, 1.2);
+
+        // BASSIN PAYSAGER
+
+        box(
+            145, -96, 0,
+            39, 125, 1,
+            '#b1c9ca',
+            '#9bb9bb',
+            '#c6dfe0'
+        );
+
+        // QUATRE VOLUMES ASYMÉTRIQUES
+
+        let levels = [
+            [-112, -62, 224, 116, 49],
+            [-153, -76, 306, 150, 34],
+            [-119, -66, 248, 112, 35],
+            [-65, -49, 173, 88, 32]
+        ];
+
+        let z = 0;
+
+        for (let f = 0; f < 4; f++) {
+
+            let [x, y, w, d, h] = levels[f];
+
+            let X = x + w;
+            let Y = y + d;
+
+            let lift = e * (
+                mode === 0 ? 19 :
+                mode === 5 ? 7 : 0
+            );
+
+            let front = Y + facade;
+            let side = X + facade * .7;
+
+            // DALLES ET PORTE-À-FAUX
+
+            box(
+                x - 6, y - 5, z,
+                w + 12, d + 13, 4,
+                '#e5e0d4',
+                '#c4c6bc',
+                '#fcfaf3'
+            );
+
+            // OSSATURE PORTEUSE
+
+            for (let xx = x + 10; xx < X; xx += 48) {
+                for (let yy of [y + 8, Y - 8]) {
+                    box(
+                        xx, yy, z + 4,
+                        3, 3, h - 4,
+                        '#e8e5db',
+                        '#b6c0bd'
+                    );
+                }
+            }
+
+            // NOYAU TECHNIQUE
+
+            box(
+                -28 - core, -27, z + 4,
+                29, 39, h - 4,
+                '#e5e1d6',
+                '#c3c6bc'
+            );
+
+            // MOBILIER INTÉRIEUR
+
+            for (let xx = x + 12; xx < X - 22; xx += 39) {
+
+                box(
+                    xx, y + 14, z + 12,
+                    24, 13, 2,
+                    '#b9a489',
+                    '#a28f77'
+                );
+
+                for (let j of [0, 22]) {
+                    box(
+                        xx + j, y + 15, z + 4,
+                        2, 2, 8,
+                        '#b4b8af'
+                    );
+                }
+
+                box(
+                    xx + 8, y + 34, z + 4,
+                    10, 9, 7,
+                    mode === 5 ? '#b0c9b8' : '#a7b6af',
+                    '#8fa49b'
+                );
+
+                if (mode === 5) {
+
+                    box(
+                        xx, y + 15, z + 5,
+                        23, 12, 7,
+                        '#e9f1ea',
+                        '#9bb6a5'
+                    );
+
+                    box(
+                        xx, y + 15, z + 12,
+                        6, 12, 3,
+                        '#fafbf8'
+                    );
+                }
+            }
+
+            // FAÇADE VITRÉE PANORAMIQUE
+
+            for (let xx = x; xx < X; xx += 12) {
+
+                let end = Math.min(X, xx + 12);
+
+                face([
+                    [xx, front, z + 4],
+                    [end, front, z + 4],
+                    [end, front, z + h],
+                    [xx, front, z + h]
+                ],
+                '#b7d1d7' + (mode < 0 ? '88' : '44'),
+                '#91a7a9',
+                .5);
+
+                box(
+                    xx, front, z + 4,
+                    1.2, 1.5, h - 4,
+                    '#e7e5dc',
+                    '#a5b2ae'
+                );
+            }
+
+            // FAÇADE LATÉRALE
+
+            for (let yy = y; yy < Y; yy += 12) {
+
+                let end = Math.min(Y, yy + 12);
+
+                face([
+                    [side, yy, z + 4],
+                    [side, end, z + 4],
+                    [side, end, z + h],
+                    [side, yy, z + h]
+                ],
+                '#a8c6ce66',
+                '#91a7a9',
+                .5);
+
+                box(
+                    side, yy, z + 4,
+                    1.4, 1.4, h - 4,
+                    '#e7e5dc',
+                    '#a5b2ae'
+                );
+            }
+
+            // BRISE-SOLEIL EN BOIS
+
+            for (
+                let xx = x + 2;
+                xx < x + w * .37;
+                xx += 3.8
+            ) {
+                box(
+                    xx, front + 3, z + 4,
+                    1.2, 9, h - 4,
+                    '#c6af8e',
+                    '#927e64',
+                    '#ddc9aa'
+                );
+            }
+
+            // BANDEAUX ARCHITECTURAUX
+
+            box(
+                x - 13, y - 9, z + h + lift,
+                w + 26, d + 21, 3,
+                '#e6e1d6',
+                '#bfc4bc',
+                '#fcfaf5'
+            );
+
+            // TERRASSES VÉGÉTALISÉES
+
+            if (f === 1 || f === 2 || f === 3) {
+
+                box(
+                    X - 54, Y - 1, z + 4,
+                    52, 8, 2,
+                    '#a5b497',
+                    '#8c9f80'
+                );
+
+                for (let j = 0; j < 4; j++) {
+                    tree(
+                        X - 48 + j * 13,
+                        Y + 3,
+                        z + 6,
+                        .48
+                    );
+                }
+            }
+
+            // GARDE-CORPS VITRÉS
+
+            if (f > 0) {
+
+                let edge = Y + 7;
+
+                face([
+                    [x - 4, edge, z + 4],
+                    [X + 4, edge, z + 4],
+                    [X + 4, edge, z + 13],
+                    [x - 4, edge, z + 13]
+                ],
+                '#b7d1d733',
+                '#8fa8a7',
+                .35);
+
+                box(
+                    x - 4, edge, z + 13,
+                    w + 8, .7, .7,
+                    '#a4aaa4',
+                    '#a4aaa4'
+                );
+            }
+
+            // ATRIUM CENTRAL
+
+            if (f === 0) {
+                for (let j = 0; j < 4; j++) {
+                    box(
+                        -14 + j * 8,
+                        Y - 3,
+                        z + 4,
+                        1, 1, h - 4,
+                        '#c1a17a',
+                        '#a58b6d'
+                    );
+                }
+            }
+
+            let zz = z + h - 5 + lift * .5;
+
+            // 01 — ÉLECTRICITÉ
+
+            if (mode === 0) {
+
+                line([
+                    [x + 10, y + 10, zz],
+                    [X - 10, y + 10, zz],
+                    [X - 10, Y - 10, zz]
+                ], colors[0], 2.2, true);
+
+                for (let xx = x + 15; xx < X - 8; xx += 28) {
+
+                    line([
+                        [xx, y + 10, zz],
+                        [xx, Y - 12, zz],
+                        [xx, Y - 12, z + 18]
+                    ], colors[0], 1.4, true);
+
+                    box(
+                        xx - 4, Y - 16, zz - 2,
+                        8, 8, 1,
+                        '#f3d37b',
+                        '#c89a36'
+                    );
+                }
+            }
+
+            // 02 — INCENDIE
+
+            if (mode === 1) {
+
+                line([
+                    [x + 8, y + 8, zz],
+                    [X - 8, y + 8, zz],
+                    [X - 8, Y - 8, zz],
+                    [x + 8, Y - 8, zz],
+                    [x + 8, y + 8, zz]
+                ], colors[1], 2.5, true);
+
+                for (let xx = x + 16; xx < X - 8; xx += 28) {
+
+                    line([
+                        [xx, y + 8, zz],
+                        [xx, Y - 12, zz],
+                        [xx, Y - 12, zz - 4]
+                    ], colors[1], 1.6, true);
+                }
+
+                line([
+                    [X - 15, Y - 15, z + 5],
+                    [0, Y - 15, z + 5],
+                    [0, -12, z + 5]
+                ], '#60966d', 2, true);
+            }
+
+            // 03 — SÛRETÉ
+
+            if (mode === 2) {
+
+                for (let xx of [x + 8, X - 8]) {
+
+                    box(
+                        xx, front, z + h - 9,
+                        5, 5, 4,
+                        colors[2]
+                    );
+
+                    face([
+                        [xx, front, z + h - 7],
+                        [xx - 18, front + 22, z + 5],
+                        [xx + 18, front + 22, z + 5]
+                    ],
+                    '#8556a51c',
+                    '#b6a4c9',
+                    .4);
+
+                    line([
+                        [xx, front, z + h - 7],
+                        [xx, y + 12, zz],
+                        [0, y + 12, zz]
+                    ], colors[2], 1.5, true);
+                }
+            }
+
+            // 05 — RÉSEAUX NUMÉRIQUES
+
+            if (mode === 4) {
+
+                let xx = -19 - core;
+
+                box(
+                    xx - 5, -20, z + 5,
+                    13, 16, 24,
+                    '#65858d',
+                    '#42616b'
+                );
+
+                for (let j = 0; j < 7; j++) {
+                    line([
+                        [xx - 3, -3, z + 8 + j * 2.5],
+                        [xx + 5, -3, z + 8 + j * 2.5]
+                    ], '#a5e3e3', .8);
+                }
+
+                line([
+                    [xx, 0, z + 18],
+                    [xx, 0, zz],
+                    [X - 12, 0, zz]
+                ], colors[4], 2.5, true);
+
+                for (let q = x + 15; q < X - 8; q += 28) {
+                    line([
+                        [q, 0, zz],
+                        [q, Y - 12, zz],
+                        [q, Y - 12, z + 14]
+                    ], colors[4], 1.4, true);
+                }
+            }
+
+            // 06 — SANTÉ
+
+            if (mode === 5) {
+
+                line([
+                    [x + 10, -12, zz],
+                    [X - 10, -12, zz]
+                ], '#75a9b5', 4, true);
+
+                line([
+                    [x + 10, 0, zz - 5],
+                    [X - 10, 0, zz - 5]
+                ], colors[5], 2.5, true);
+
+                for (let q = x + 15; q < X - 8; q += 39) {
+                    line([
+                        [q, 0, zz - 5],
+                        [q, y + 20, zz - 5],
+                        [q, y + 20, z + 17]
+                    ], colors[5], 1.6, true);
+                }
+            }
+
+            z += h + 4 + gap;
+        }
+
+        // TOITURE ARCHITECTURALE
+
+        z += roof;
+
+        box(
+            -85, -55, z,
+            206, 108, 4,
+            '#e5e0d4',
+            '#bfc4bc',
+            '#faf8f0'
+        );
+
+        // JARDIN SUSPENDU
+
+        box(
+            -79, -49, z + 4,
+            61, 96, 2,
+            '#a9b899',
+            '#8fa183'
+        );
+
+        for (let j = 0; j < 5; j++) {
+            tree(
+                -65 + j % 2 * 27,
+                -37 + Math.floor(j / 2) * 29,
+                z + 6,
+                .6
+            );
+        }
+
+        // 04 — SOLAIRE PHOTOVOLTAÏQUE
+
+        for (let x = -7; x < 105; x += 28) {
+
+            for (let y = -43; y < 39; y += 25) {
+
+                let zz = z + 7 + roof * .3;
+
+                face([
+                    [x, y, zz],
+                    [x + 24, y, zz],
+                    [x + 24, y + 21, zz + 4],
+                    [x, y + 21, zz + 4]
+                ],
+                '#36576b',
+                '#7896a4',
+                .7);
+
+                for (let j = 1; j < 5; j++) {
+                    line([
+                        [x + j * 4.8, y, zz],
+                        [x + j * 4.8, y + 21, zz + 4]
+                    ], '#9ab6c3', .4);
+                }
+
+                if (mode === 3) {
+
+                    line([
+                        [x + 12, y + 10, zz + 2],
+                        [x + 12, y + 10, z + 5],
+                        [x + 12, 45, z + 5],
+                        [0, 45, z + 5],
+                        [0, 45, 8]
+                    ], colors[3], 1.5, true);
+                }
+            }
+        }
+
+        // CADRAGE AUTOMATIQUE
+
+        let all = faces
+            .flatMap(f => f.v)
+            .concat(paths.flatMap(f => f.v))
+            .map(v => raw(...v));
+
+        let xs = all.map(q => q[0]);
+        let ys = all.map(q => q[1]);
+
+        let l = Math.min(...xs);
+        let r = Math.max(...xs);
+        let u = Math.min(...ys);
+        let b = Math.max(...ys);
+
+        scale = Math.min(
+            860 / (r - l),
+            460 / (b - u)
+        );
+
+        ox = 500 - (l + r) * scale / 2;
+        oy = 270 - (u + b) * scale / 2;
+
+        svg.replaceChildren();
+
+        // TRI DES FACES PAR PROFONDEUR
+
+        faces
+            .sort((x, y) => x.d - y.d)
+            .forEach(f => {
+
+                node('polygon', {
+                    points: f.v
+                        .map(v => p(v).join(','))
+                        .join(' '),
+
+                    fill: f.c,
+                    stroke: f.s,
+                    'stroke-width': f.w,
+                    'stroke-linejoin': 'round'
+                });
+            });
+
+        // AFFICHAGE DES RÉSEAUX TECHNIQUES
+
+        paths.forEach(f => {
+
+            let d = f.v
+                .map((v, i) =>
+                    (i ? 'L' : 'M') + p(v).join(' ')
+                )
+                .join(' ');
+
+            node('path', {
+                d,
+                fill: 'none',
+                stroke: f.c,
+                'stroke-width': f.w,
+                'stroke-linejoin': 'round',
+                'stroke-linecap': 'round'
+            });
+
+            if (f.flow && !paused) {
+
+                node('path', {
+                    d,
+                    fill: 'none',
+                    stroke: '#fff',
+                    'stroke-width': .8,
+                    class: 'network-flow'
+                });
+            }
+        });
+    }
+
+    // TRANSITIONS ENTRE LES EXPERTISES
+
+    let pending = null;
+
+    function select(k) {
+
+        if (
+            k !== -1 &&
+            mode !== -1 &&
+            k !== mode &&
+            !paused
+        ) {
+            pending = k;
+            target = 0;
+            return;
+        }
+
+        pending = null;
+        mode = k;
+        auto = false;
+        target = k === -1 ? 0 : 1;
+
+        tabs.querySelectorAll('button')
+            .forEach((b, i) => {
+                b.setAttribute('aria-pressed', i === k);
+            });
+
+        document.querySelector('#explain').textContent =
+            k === -1
+                ? 'Vue assemblée · maquette architecturale de principe'
+                : names[k] + ' · ' + [
+                    'Plafonds techniques soulevés',
+                    'Ouverture latérale et évacuation',
+                    'Façades détachées et surveillance',
+                    'Toiture et panneaux déployés',
+                    'Noyau technique extrait',
+                    'Espaces de soins et distribution'
+                ][k];
+
+        if (paused) {
+            t = target;
+            draw();
+        }
+    }
+
+    // MENU EXISTANT
+
+    names.forEach((n, k) => {
+
+        let b = document.createElement('button');
+
+        b.className = 'tab';
+        b.style.setProperty('--accent', colors[k]);
+        b.textContent = n;
+
+        b.onclick = () => {
+            select(mode === k ? -1 : k);
+        };
+
+        tabs.append(b);
+    });
+
+    // RECOMPOSITION
+
+    document.querySelector('#reset').onclick = () => {
+        select(-1);
+    };
+
+    // PAUSE ET REPRISE
+
+    document.querySelector('#pause-motion').onclick = e => {
+
+        paused = !paused;
+
+        e.currentTarget.textContent =
+            paused ? 'Animer' : 'Pause';
+
+        if (!paused) {
+            last = performance.now();
+            requestAnimationFrame(tick);
+        } else {
+            draw();
+        }
+    };
+
+    // MOTEUR D'ANIMATION
+
+    let start = performance.now();
+
+    function tick(now) {
+
+        if (paused) return;
+
+        let dt = Math.min(50, now - last);
+        last = now;
+
+        if (auto) {
+
+            let q = ((now - start) / 1000) % 18;
+
+            target =
+                q < 3 ? 0 :
+                q < 7 ? (q - 3) / 4 :
+                q < 13 ? 1 :
+                q < 17 ? 1 - (q - 13) / 4 :
+                0;
+        }
+
+        if (Math.abs(target - t) > .001) {
+
+            t += (target - t) *
+                Math.min(1, dt / 420);
+
+            draw();
+
+        } else if (t !== target) {
+
+            t = target;
+            draw();
+        }
+
+        if (pending !== null && t < .003) {
+
+            let k = pending;
+
+            pending = null;
+            mode = -1;
+
+            select(k);
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    // ROTATION SOURIS ET TACTILE
+
+    svg.addEventListener('pointerdown', e => {
+
+        drag = e.clientX;
+        svg.setPointerCapture(e.pointerId);
+    });
+
+    svg.addEventListener('pointermove', e => {
+
+        if (drag !== null) {
+
+            a += (e.clientX - drag) * .008;
+            drag = e.clientX;
+
+            draw();
+        }
+    });
+
+    for (let ev of ['pointerup', 'pointercancel']) {
+        svg.addEventListener(ev, () => {
+            drag = null;
+        });
+    }
+
+    // INITIALISATION
+
+    draw();
+
+    if (!paused) {
+        requestAnimationFrame(tick);
+    }
+
+})();
