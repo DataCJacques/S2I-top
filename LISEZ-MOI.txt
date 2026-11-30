@@ -1,0 +1,3 @@
+S2I V21 — Extraire tous les fichiers puis ouvrir index.html.
+Actualisation : modifier S2I-Chiffres.xlsx, ouvrir actualisation.html, sélectionner le classeur, générer donnees.js et remplacer le fichier du site.
+Le formulaire ouvre la messagerie locale. Les illustrations sont non contractuelles.
